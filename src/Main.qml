@@ -23,7 +23,7 @@ ApplicationWindow {
             Layout.alignment: Qt.AlignHCenter
             from: 2
             to: 2147483647
-            value: 1221
+            value: 2026
             editable: true
             onValueChanged: factorizer.factorize(value)
             Component.onCompleted: factorizer.factorize(value)
