@@ -1,0 +1,45 @@
+# Qt Bridge for Rust Factorize
+
+入力した数を素因数分解するアプリです。
+[Qt Bridge for Rust](https://doc.qt.io/qtbridge-rust/qtbridge/index.html) を使って、Rust の構造体を QML の画面につないでいます。
+C++ のコードはありません。
+
+![2026 を入力すると、下に 2 × 1013 と表示される](factorize.png)
+
+## ファイル
+
+| ファイル | 中身 |
+|---|---|
+| `Cargo.toml` | 依存は `qtbridge` の 1 行だけです |
+| `src/main.rs` | 素因数分解をする構造体 `Factorizer` と、`main` 関数 |
+| `src/Main.qml` | 画面。`Factorizer` を QML の型として使います |
+
+## 必要なもの
+
+- Qt 6.10 以降
+- C++ のコンパイラ（`qtbridge` に入っている C++ のコードをビルドするため）
+- Rust 1.88 以降
+
+## ビルドと実行
+
+Qt の場所は、ビルドのときに、`PATH` にある `qmake` で探されます。
+インストーラーで入れた Qt を Linux で使うときは、実行時のために、Qt の `lib` を `LD_LIBRARY_PATH` に入れます。
+
+```sh
+export PATH=$HOME/Qt/6.12.1/gcc_64/bin:$PATH
+export LD_LIBRARY_PATH=$HOME/Qt/6.12.1/gcc_64/lib
+cargo run
+```
+
+最初のビルドでは、依存するクレートをダウンロードしてコンパイルします。手元では 2 分ほどかかりました。
+
+## 確かめた環境
+
+Linux（Ubuntu 24.04）、Qt 6.12.1、Rust 1.100.1、`qtbridge` 0.4.1 で動かしました。
+Windows と macOS では試していません。
+
+## 注意
+
+- Qt Bridge for Rust は、まだ Technology Preview です。バージョンが上がると、書き方が変わることがあります
+- `#[qslot]` の関数の中でパニックすると、アプリが終了します。`main.rs` の `divisor <= rest / divisor` を `divisor * divisor <= rest` と書くと、2147483647 を入力したときに掛け算が桁あふれして、デバッグビルドではそうなります
+- QML は `include_bytes!` で実行ファイルに埋め込まれます。QML だけを直したときも、ビルドし直します
