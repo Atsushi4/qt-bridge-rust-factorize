@@ -2,33 +2,32 @@ use qtbridge::{QApp, qobject};
 
 #[derive(Default)]
 pub struct Factorizer {
-    result: String,
+    factors: Vec<i32>,
 }
 
 #[qobject]
 impl Factorizer {
-    qproperty!("result", Member = result, Notify = result_changed);
+    qproperty!("factors", Member = factors, Notify = factors_changed);
 
     #[qsignal]
-    fn result_changed(&mut self);
+    fn factors_changed(&mut self);
 
     #[qslot]
     fn factorize(&mut self, number: i32) {
         let mut rest = number;
-        let mut factors = Vec::new();
         let mut divisor = 2;
+        self.factors.clear();
         while divisor <= rest / divisor {
             while rest % divisor == 0 {
-                factors.push(divisor.to_string());
+                self.factors.push(divisor);
                 rest /= divisor;
             }
             divisor += 1;
         }
         if rest > 1 {
-            factors.push(rest.to_string());
+            self.factors.push(rest);
         }
-        self.result = factors.join(" × ");
-        self.result_changed();
+        self.factors_changed();
     }
 }
 

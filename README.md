@@ -1,18 +1,21 @@
 # Qt Bridge for Rust Factorize
 
-入力した数を素因数分解するアプリです。
+入力した数を素因数分解して、素因数を色の付いたタイルで並べるアプリです。
 [Qt Bridge for Rust](https://doc.qt.io/qtbridge-rust/qtbridge/index.html) を使って、Rust の構造体を QML の画面につないでいます。
 C++ のコードはありません。
 
-![2026 を入力すると、下に 2 × 1013 と表示される](factorize.png)
+![入力欄に 1221、その下に 3、11、37 の 3 枚のタイルが並ぶ](factorize.png)
+
+タイルは、小さい素因数から順に 1 枚ずつ現れ、同じ素因数はいつも同じ色になります。
+素数を入力すると、タイルは 1 枚だけになり、その下に「素数です！」と出ます。
 
 ## ファイル
 
 | ファイル | 中身 |
 |---|---|
 | `Cargo.toml` | 依存は `qtbridge` の 1 行だけです |
-| `src/main.rs` | 素因数分解をする構造体 `Factorizer` と、`main` 関数 |
-| `src/Main.qml` | 画面。`Factorizer` を QML の型として使います |
+| `src/main.rs` | 素因数分解をする構造体 `Factorizer` と、`main` 関数。素因数は `Vec<i32>` のプロパティで QML に渡します |
+| `src/Main.qml` | 画面。`Factorizer` を QML の型として使い、素因数のリストを `Repeater` で並べます |
 
 ## 必要なもの
 
