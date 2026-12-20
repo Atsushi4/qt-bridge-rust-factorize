@@ -31,12 +31,23 @@ export LD_LIBRARY_PATH=$HOME/Qt/6.12.1/gcc_64/lib
 cargo run
 ```
 
-最初のビルドでは、依存するクレートをダウンロードしてコンパイルします。手元では 2 分ほどかかりました。
+Windows では、Qt の `bin` を `PATH` に入れます。ビルドのときの `qmake` と、実行時の DLL の両方が、これで見つかります。
+
+```bat
+set PATH=C:\Qt\6.12.1\msvc2022_64\bin;%PATH%
+cargo run
+```
+
+最初のビルドでは、依存するクレートをダウンロードしてコンパイルします。手元では、Linux で 2 分ほど、Windows で 5 分ほどかかりました。
 
 ## 確かめた環境
 
-Linux（Ubuntu 24.04）、Qt 6.12.1、Rust 1.100.1、`qtbridge` 0.4.1 で動かしました。
-Windows と macOS では試していません。
+Qt 6.12.1 と `qtbridge` 0.4.1 で、次の 2 つの環境で動かしました。
+
+- Linux（Ubuntu 24.04）、Rust 1.100.1
+- Windows 11、MSVC 2022、Rust 1.92.0
+
+macOS では試していません。
 
 ## 注意
 
